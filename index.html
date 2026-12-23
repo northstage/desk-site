@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>desk: one place to see and steer everything that waits on you</title>
-<meta name="description" content="An open source web app that collects everything waiting on you in one list: AI assistant sessions, scripts and chat messages, each with a status and a key. Keyboard and voice first, no dependencies, Apache-2.0.">
+<meta name="description" content="An open source web app for Linux and macOS, great on phones too, that collects everything waiting on you in one list: AI assistant sessions, scripts and chat messages, each with a status and a key. Keyboard and voice first, no dependencies, Apache-2.0.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -82,7 +82,7 @@ pre.cmd{margin:0;background:var(--accent-surface);border:1px solid var(--accent-
 <h1>One place to see and steer everything that waits on you.</h1>
 <p class="lead">Desk collects AI assistant sessions, scripts and chat messages in one list. Every item has a status and every action has a key. You can dictate, and nothing is sent until you press Enter.</p>
 <div class="btns"><a class="btn p" href="https://github.com/northstage/desk">Get it on GitHub</a><a class="btn s" href="#start">Try it in one command</a></div>
-<p class="note">Free and open source, Apache-2.0. Plain Node, no dependencies, no build step.</p>
+<p class="note"><span class="pill">Linux</span><span class="pill">macOS</span><span class="pill">Phone</span> Runs on Linux and macOS, and works great on your phone. Free and open source, Apache-2.0. Plain Node, no dependencies, no build step.</p>
 </div>
 <figure class="shot" style="margin:0"><img src="img/demo-desktop.png" width="1440" height="900" alt="Desk showing a list of items that need attention and an open conversation. Made-up sample data in the Gruvbox theme."></figure>
 </div>
@@ -112,10 +112,10 @@ pre.cmd{margin:0;background:var(--accent-surface);border:1px solid var(--accent-
 </div>
 <p class="note">The Omarchy theme reads <code>colors.toml</code> from the active theme. An importer turns any Omarchy theme into a desk theme. All 24 upstream Omarchy themes keep readable contrast.</p></section>
 
-<section id="phone"><h2>Fits your phone</h2><p class="sub">The same list and the same actions on a small screen, for when the request comes in away from the desk.</p>
+<section id="phone"><h2>Works great on your phone</h2><p class="sub">The same list, the same actions and the same voice box on a small screen, built for when the request comes in away from the desk. Install it to your home screen like an app.</p>
 <figure class="shot" style="margin:0;max-width:20rem"><img src="img/demo-phone.png" width="390" height="844" alt="Desk on a phone: the list of items and one open conversation. Made-up sample data."></figure></section>
 
-<section id="start"><h2>Install</h2><p class="sub">You need Node 22 or newer and Git. The README has the full steps.</p>
+<section id="start"><h2>Install</h2><p class="sub">Desk runs on Linux and macOS. You need Node 22 or newer and Git. The README has the full steps.</p>
 <ol class="steps"><li><div><strong>Get the code.</strong><br><code>gh repo clone northstage/desk</code></div></li>
 <li><div><strong>Look around with sample data.</strong><br><code>node tools/demo.mjs</code><br>It opens desk with made-up items and sends nothing anywhere.</div></li>
 <li><div><strong>Connect your own sessions.</strong><br>Pick a backend in <code>docs/BACKENDS.md</code> and set its few variables.</div></li></ol></section>
