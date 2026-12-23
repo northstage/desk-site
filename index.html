@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>desk: one place to see and steer everything that waits on you</title>
+<meta name="description" content="An open source web app that collects everything waiting on you in one list: AI assistant sessions, scripts and chat messages, each with a status and a key. Keyboard and voice first, no dependencies, Apache-2.0.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="desk: one place to see and steer everything that waits on you">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://desk.northstage.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--font-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--font-serif:"Domine",Georgia,serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--paper:#faf9f5;--surface:#fff;--rule:#e8e6dc;--ink:#1f1e1d;--ink-muted:#5e5d59;--ink-subtle:#6b6862;--link:#1f4fd8;--link-hover:#244a8c;--accent:#0f6a60;--accent-surface:#f1efe6;--accent-rule:#d9d6c9;--on-ink:#faf9f5;--ok:#09672e;--shadow:0 8px 24px -8px oklch(30% .03 60 / .18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#262624;--surface:#30302e;--rule:#45433f;--ink:#ece9e0;--ink-muted:#b5b2a8;--ink-subtle:#8f8c83;--link:#7b9cff;--link-hover:#9dbcf0;--accent:#4fc3b0;--accent-surface:#3a3937;--accent-rule:#55524d;--on-ink:#262624;--ok:oklch(78% .13 150);--shadow:0 8px 24px -8px #000a}}
+:root[data-theme="dark"]{--paper:#262624;--surface:#30302e;--rule:#45433f;--ink:#ece9e0;--ink-muted:#b5b2a8;--ink-subtle:#8f8c83;--link:#7b9cff;--link-hover:#9dbcf0;--accent:#4fc3b0;--accent-surface:#3a3937;--accent-rule:#55524d;--on-ink:#262624;--ok:oklch(78% .13 150);--shadow:0 8px 24px -8px #000a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
+a{color:var(--link);font-weight:500}a:hover{color:var(--link-hover)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font:600 1.25rem var(--font-serif)}
+.brand svg{width:2.25rem;height:2.25rem}
+nav{display:flex;gap:1.25rem;font-size:.9375rem}nav a{text-decoration:none;color:var(--ink-muted)}nav a:hover{color:var(--ink)}
+.themebtn{font:inherit;font-size:.875rem;color:var(--ink-muted);background:transparent;border:1px solid var(--accent-rule);border-radius:.5rem;padding:.25rem .6rem;min-height:2rem;cursor:pointer}.themebtn:hover{color:var(--ink);background:var(--accent-surface)}
+header nav{align-items:center}
+@media(max-width:39.99rem){header nav a:not(:nth-last-child(2)){display:none}}
+.hero{display:grid;gap:2.5rem;padding:3rem 0 4rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.05fr 1fr;padding:5rem 0 6rem}}
+h1{font:600 clamp(1.875rem,1rem + 3.4vw,3.25rem)/1.2 var(--font-serif);letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
+.lead{font:400 1.25rem/1.55 var(--font-serif);color:var(--ink-muted);max-width:34rem;margin:0 0 2rem;text-wrap:pretty}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.25rem;border-radius:.625rem;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--on-ink)}.btn.p:hover{color:var(--on-ink);opacity:.9}.btn.s{background:transparent;color:var(--ink)}.btn.s:hover{background:var(--accent-surface);color:var(--ink)}
+.note{margin:1rem 0 0;color:var(--ink-subtle);font-size:.875rem}
+/* the mock, drawn from scratch with made-up content */
+.mock{background:var(--surface);border:1px solid var(--rule);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-bottom:1px solid var(--rule);font-size:.875rem;color:var(--ink-muted)}
+.listen{display:inline-flex;align-items:center;gap:.5rem;color:var(--ok);font-weight:600}.listen i{width:.625rem;height:.625rem;border-radius:50%;background:currentColor;display:inline-block}
+.row{padding:1rem 1.25rem}.who{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-subtle);margin:0 0 .25rem}
+.q{margin:0;font-weight:600}
+.ans{margin:0 1rem 1rem;padding:1rem 1.125rem;background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.75rem}
+.ans p{margin:0 0 .5rem}.ans ul{margin:0;padding-left:1.1rem;color:var(--ink-muted)}.ans li{margin:.2rem 0}
+.tag{font-size:.75rem;color:var(--accent);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 .5rem!important}
+section{padding:3.5rem 0;border-top:1px solid var(--rule)}
+h2{font:600 clamp(1.5rem,1rem + 1.6vw,1.875rem)/1.25 var(--font-serif);letter-spacing:-.02em;margin:0 0 .75rem;text-wrap:balance}
+.sub{color:var(--ink-muted);max-width:40rem;margin:0 0 2rem}
+.grid{display:grid;gap:1rem}@media(min-width:48rem){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:.875rem;padding:1.25rem}
+.card h3{font:600 1.125rem var(--font-sans);margin:0 0 .4rem}.card p{margin:0;color:var(--ink-muted)}
+.trust .card{background:transparent}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:1rem}
+ol.steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start}
+ol.steps li:before{content:counter(s);flex:none;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--accent-rule);display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums}
+code{font:.9375rem var(--font-mono);background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.375rem;padding:.1rem .4rem}
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--ink-muted);font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between}footer nav{flex-wrap:wrap}
+.shot{margin:0;border:1px solid var(--rule);border-radius:1rem;overflow:hidden;box-shadow:var(--shadow);background:#282828}.shot img{display:block;width:100%;height:auto}
+.shots{display:grid;gap:1.5rem;align-items:start}@media(min-width:48rem){.shots{grid-template-columns:2.4fr 1fr}}
+.sw{display:flex;flex-wrap:wrap;gap:.75rem}.sw div{flex:1 1 9rem;border-radius:.75rem;padding:.9rem 1rem;font-weight:600;font-size:.9375rem;border:1px solid var(--rule)}.sw span{display:block;font-weight:400;font-size:.8125rem;opacity:.8}
+.pill{display:inline-block;font-size:.8125rem;font-weight:600;border-radius:999px;padding:.1rem .6rem;border:1px solid var(--accent-rule);margin:0 .25rem .25rem 0}
+pre.cmd{margin:0;background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.75rem;padding:1rem;overflow:auto;font:.9375rem/1.6 var(--font-mono)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#282828"/><rect x="44" y="18" width="62" height="62" rx="11" fill="#504945"/><rect x="34" y="30" width="62" height="62" rx="11" fill="#7c6f64"/><rect x="22" y="42" width="66" height="68" rx="12" fill="#ebdbb2"/><circle cx="42" cy="64" r="8" fill="#fabd2f"/><rect x="56" y="60" width="20" height="7" rx="3.5" fill="#3c3836"/><rect x="34" y="82" width="42" height="7" rx="3.5" fill="#928374"/><rect x="34" y="95" width="26" height="7" rx="3.5" fill="#bdae93"/><circle cx="90" cy="46" r="13" fill="#fb4934" stroke="#282828" stroke-width="5"/>
+</symbol></svg>
+<div class="wrap">
+<header><a class="brand" href="/" aria-label="desk home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="36" height="36"><use href="#m"/></svg><span>desk</span></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#backends">Backends</a><a href="#themes">Themes</a><a href="#start">Install</a><a href="https://github.com/northstage/desk">GitHub</a><button type="button" id="theme" class="themebtn" aria-label="Colour theme">Theme: System</button></nav></header>
+<main>
+<div class="hero">
+<div>
+<h1>One place to see and steer everything that waits on you.</h1>
+<p class="lead">Desk collects AI assistant sessions, scripts and chat messages in one list. Every item has a status and every action has a key. You can dictate, and nothing is sent until you press Enter.</p>
+<div class="btns"><a class="btn p" href="https://github.com/northstage/desk">Get it on GitHub</a><a class="btn s" href="#start">Try it in one command</a></div>
+<p class="note">Free and open source, Apache-2.0. Plain Node, no dependencies, no build step.</p>
+</div>
+<figure class="shot" style="margin:0"><img src="img/demo-desktop.png" width="1440" height="900" alt="Desk showing a list of items that need attention and an open conversation. Made-up sample data in the Gruvbox theme."></figure>
+</div>
+
+<section id="how"><h2>Built for the person in the middle</h2><p class="sub">When many assistants and people ask for your attention, the problem is not doing the work. It is seeing what waits on you.</p>
+<div class="grid three">
+<div class="card"><h3>Status for every item</h3><p>Needs you, you replied, dig deeper, waiting on others, solved. The list shows what is yours to do first and keeps the rest out of the way.</p></div>
+<div class="card"><h3>Keyboard first</h3><p>Every action has a key: yes, no, reply, wrap up. Move with j and k, search with one shortcut, jump between tabs.</p></div>
+<div class="card"><h3>Voice, with a safety</h3><p>One command box takes dictation. It shows what it understood and nothing leaves until you confirm with Enter.</p></div>
+</div></section>
+
+<section id="backends"><h2>Works with what you already run</h2><p class="sub">Desk reads your sessions and acts only through the same calls they use, so every action stays attributed.</p>
+<div class="grid three">
+<div class="card"><h3>amux</h3><p>Reads the board, messages and sessions from amux and sends replies through it.</p></div>
+<div class="card"><h3>herdr</h3><p>Lists, reads and answers sessions that run in herdr over SSH. Starting a session needs an optional gate you provide.</p></div>
+<div class="card"><h3>Anything else</h3><p>Push items to one HTTP endpoint, <code>POST /api/intake</code>, from a script, a bot or a webhook.</p></div>
+</div><p class="note">Settings for each backend are in <a href="https://github.com/northstage/desk/blob/main/docs/BACKENDS.md">docs/BACKENDS.md</a>.</p></section>
+
+<section id="themes"><h2>Looks like your desktop</h2><p class="sub">Six built-in themes, each in light and dark. On Omarchy, desk follows your desktop theme and switches live when you change it.</p>
+<div class="sw" role="img" aria-label="Six theme previews: Catppuccin, Tokyo Night, Gruvbox, Nord, Rosé Pine and Everforest.">
+<div style="background:#1e1e2e;color:#cdd6f4">Catppuccin<span style="color:#cba6f7">Mocha and Latte</span></div>
+<div style="background:#1a1b26;color:#c0caf5">Tokyo Night<span style="color:#7aa2f7">Night and Day</span></div>
+<div style="background:#282828;color:#ebdbb2">Gruvbox<span style="color:#fabd2f">dark and light</span></div>
+<div style="background:#2e3440;color:#eceff4">Nord<span style="color:#88c0d0">dark and light</span></div>
+<div style="background:#191724;color:#e0def4">Rosé Pine<span style="color:#c4a7e7">Main and Dawn</span></div>
+<div style="background:#2d353b;color:#d3c6aa">Everforest<span style="color:#a7c080">dark and light</span></div>
+</div>
+<p class="note">The Omarchy theme reads <code>colors.toml</code> from the active theme. An importer turns any Omarchy theme into a desk theme. All 24 upstream Omarchy themes keep readable contrast.</p></section>
+
+<section id="phone"><h2>Fits your phone</h2><p class="sub">The same list and the same actions on a small screen, for when the request comes in away from the desk.</p>
+<figure class="shot" style="margin:0;max-width:20rem"><img src="img/demo-phone.png" width="390" height="844" alt="Desk on a phone: the list of items and one open conversation. Made-up sample data."></figure></section>
+
+<section id="start"><h2>Install</h2><p class="sub">You need Node 22 or newer and Git. The README has the full steps.</p>
+<ol class="steps"><li><div><strong>Get the code.</strong><br><code>gh repo clone northstage/desk</code></div></li>
+<li><div><strong>Look around with sample data.</strong><br><code>node tools/demo.mjs</code><br>It opens desk with made-up items and sends nothing anywhere.</div></li>
+<li><div><strong>Connect your own sessions.</strong><br>Pick a backend in <code>docs/BACKENDS.md</code> and set its few variables.</div></li></ol></section>
+</main></div>
+<footer><div class="wrap"><span>desk is open source, Apache-2.0. Made by <a href="https://northstage.io">Northstage</a>.</span>
+<nav aria-label="Footer"><a href="https://github.com/northstage/desk">GitHub</a><a href="https://github.com/northstage/desk/blob/main/SECURITY.md">Security</a><a href="https://github.com/northstage/desk/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></nav></div></footer>
+<script>
+(function(){var root=document.documentElement,btn=document.getElementById("theme"),modes=["system","light","dark"],labels={system:"System",light:"Light",dark:"Dark"};
+function get(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:"system"}catch(e){return"system"}}
+function apply(m){if(m==="system")root.removeAttribute("data-theme");else root.dataset.theme=m;btn.textContent="Theme: "+labels[m];btn.setAttribute("aria-label","Colour theme: "+labels[m]+". Activate to change.");}
+btn.addEventListener("click",function(){var m=modes[(modes.indexOf(get())+1)%3];try{if(m==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",m)}catch(e){}apply(m)});
+apply(get());})();
+</script>
+</body></html>
