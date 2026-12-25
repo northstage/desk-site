@@ -72,9 +72,11 @@ pre.cmd{margin:0;background:var(--accent-surface);border:1px solid var(--accent-
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 nav a,footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}footer nav{flex-wrap:wrap;column-gap:1.25rem}
 
-.hero-art{position:relative}.hero-art .shot{margin:0}
-@media(min-width:56rem){.hero-art{padding-bottom:3rem}.hero-phone{position:absolute;right:-1rem;bottom:0;width:27%;border-radius:1.25rem;box-shadow:0 18px 40px rgba(0,0,0,.35)}.only-small{display:none}}
-@media(max-width:55.99rem){.hero{gap:1rem;padding:1rem 0 2rem}.hero-art{order:-1}.hero-desk{display:none}.hero-phone{width:min(15rem,70vw);height:min(17rem,38svh);margin:0 auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}h1{font-size:clamp(1.65rem,6.4vw,1.9rem);margin-bottom:.75rem}.lead{font-size:1.0625rem;margin-bottom:1.25rem}.btns .btn{flex:1 1 12rem;justify-content:center}section{padding:2.5rem 0}.sub{margin-bottom:1.25rem}}
+.hero-art{position:relative;padding-bottom:2.5rem}.hero-art .shot{margin:0}
+.hero-phone{position:absolute;bottom:0;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+@media(max-width:55.99rem){.hero{gap:1rem;padding:1rem 0 2rem}.hero-art{order:-1;margin:0 0 .5rem}.hero-desk{height:11rem}.hero-desk img{width:150%;max-width:none}.hero-phone{right:.25rem;width:36%;height:15rem;border-radius:1.1rem}.hero-phone img{height:100%;object-fit:cover;object-position:top}h1{font-size:clamp(1.65rem,6.4vw,1.9rem);margin-bottom:.75rem}.lead{font-size:1.0625rem;margin-bottom:1.25rem}.btns .btn{flex:1 1 12rem;justify-content:center}section{padding:2.5rem 0}.sub{margin-bottom:1.25rem}}
+@media(min-width:40rem) and (max-width:55.99rem){.hero-desk{height:auto}.hero-desk img{width:100%}.hero-phone{width:24%;height:auto;right:.5rem}.hero-phone img{height:auto}.hero-art{max-width:42rem;margin-inline:auto}}
+@media(min-width:56rem){.hero-art{padding-bottom:3rem}.hero-phone{left:-2rem;width:25%;border-radius:1.25rem}}
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ nav a,footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}foo
 <p class="note">The Omarchy theme reads <code>colors.toml</code> from the active theme. An importer turns any Omarchy theme into a desk theme. All 24 upstream Omarchy themes keep readable contrast.</p></section>
 
 <section id="phone"><h2>Works great on your phone</h2><p class="sub">The same list, the same actions and the same voice box on a small screen, built for when the request comes in away from the desk. Install it to your home screen like an app.</p>
-<figure class="shot only-small" style="margin:0"><img src="img/demo-desktop.png" width="1440" height="900" loading="lazy" decoding="async" alt="Desk on a desktop: the list and one open conversation. Made-up sample data."></figure><p class="note only-small">And the same on your desktop.</p></section>
+</section>
 
 <section id="start"><h2>Install</h2><p class="sub">Desk runs on Linux and macOS. You need Node 22 or newer and Git. The README has the full steps.</p>
 <ol class="steps"><li><div><strong>Get the code.</strong><br><code>gh repo clone northstage/desk</code></div></li>
