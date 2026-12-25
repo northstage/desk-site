@@ -69,11 +69,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space
 .pill{display:inline-block;font-size:.8125rem;font-weight:600;border-radius:999px;padding:.1rem .6rem;border:1px solid var(--accent-rule);margin:0 .25rem .25rem 0}
 pre.cmd{margin:0;background:var(--accent-surface);border:1px solid var(--accent-rule);border-radius:.75rem;padding:1rem;overflow:auto;font:.9375rem/1.6 var(--font-mono)}
 
-.hero-shot{margin:0}
-@media(max-width:55.99rem){.hero{gap:1rem;padding:1rem 0 2rem}.hero-shot{order:-1;width:min(15rem,70vw);height:min(17rem,38svh);overflow:hidden;margin:0 auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.hero-shot img{width:100%;height:auto;border-radius:1rem 1rem 0 0}h1{font-size:clamp(1.65rem,6.4vw,1.9rem);margin-bottom:.75rem}.lead{font-size:1.0625rem;margin-bottom:1.25rem}.btns .btn{flex:1 1 12rem;justify-content:center}section{padding:2.5rem 0}.sub{margin-bottom:1.25rem}}
-@media(min-width:56rem){.hero-shot img{border-radius:.75rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 nav a,footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}footer nav{flex-wrap:wrap;column-gap:1.25rem}
+
+.hero-art{position:relative}.hero-art .shot{margin:0}
+@media(min-width:56rem){.hero-art{padding-bottom:3rem}.hero-phone{position:absolute;right:-1rem;bottom:0;width:27%;border-radius:1.25rem;box-shadow:0 18px 40px rgba(0,0,0,.35)}.only-small{display:none}}
+@media(max-width:55.99rem){.hero{gap:1rem;padding:1rem 0 2rem}.hero-art{order:-1}.hero-desk{display:none}.hero-phone{width:min(15rem,70vw);height:min(17rem,38svh);margin:0 auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}h1{font-size:clamp(1.65rem,6.4vw,1.9rem);margin-bottom:.75rem}.lead{font-size:1.0625rem;margin-bottom:1.25rem}.btns .btn{flex:1 1 12rem;justify-content:center}section{padding:2.5rem 0}.sub{margin-bottom:1.25rem}}
 </style>
 </head>
 <body>
@@ -90,7 +91,7 @@ nav a,footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}foo
 <div class="btns"><a class="btn p" href="https://github.com/northstage/desk">Get it on GitHub</a><a class="btn s" href="#start">Try it in one command</a></div>
 <p class="note"><span class="pill">Linux</span><span class="pill">macOS</span><span class="pill">Phone</span> Runs on Linux and macOS, and works great on your phone. Free and open source, Apache-2.0. Plain Node, no dependencies, no build step.</p>
 </div>
-<figure class="shot hero-shot"><picture><source media="(max-width:55.99rem)" srcset="img/demo-phone.png" width="390" height="844"><img src="img/demo-desktop.png" width="1440" height="900" fetchpriority="high" decoding="async" alt="Desk showing a list of items that need attention and an open conversation. Made-up sample data in the Gruvbox theme."></picture></figure>
+<div class="hero-art"><figure class="shot hero-desk"><img src="img/demo-desktop.png" width="1440" height="900" decoding="async" alt="Desk on a desktop: the list of items and one open conversation. Made-up sample data in the Gruvbox theme."></figure><figure class="shot hero-phone"><img src="img/demo-phone.png" width="390" height="844" fetchpriority="high" decoding="async" alt="Desk on a phone: the list of items and one open conversation. Made-up sample data."></figure></div>
 </div>
 
 <section id="how"><h2>Built for the person in the middle</h2><p class="sub">When many assistants and people ask for your attention, the problem is not doing the work. It is seeing what waits on you.</p>
@@ -123,7 +124,7 @@ nav a,footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}foo
 <p class="note">The Omarchy theme reads <code>colors.toml</code> from the active theme. An importer turns any Omarchy theme into a desk theme. All 24 upstream Omarchy themes keep readable contrast.</p></section>
 
 <section id="phone"><h2>Works great on your phone</h2><p class="sub">The same list, the same actions and the same voice box on a small screen, built for when the request comes in away from the desk. Install it to your home screen like an app.</p>
-<figure class="shot" style="margin:0;max-width:20rem"><img src="img/demo-phone.png" width="390" height="844" loading="lazy" decoding="async" alt="Desk on a phone: the list of items and one open conversation. Made-up sample data."></figure></section>
+<figure class="shot only-small" style="margin:0"><img src="img/demo-desktop.png" width="1440" height="900" loading="lazy" decoding="async" alt="Desk on a desktop: the list and one open conversation. Made-up sample data."></figure><p class="note only-small">And the same on your desktop.</p></section>
 
 <section id="start"><h2>Install</h2><p class="sub">Desk runs on Linux and macOS. You need Node 22 or newer and Git. The README has the full steps.</p>
 <ol class="steps"><li><div><strong>Get the code.</strong><br><code>gh repo clone northstage/desk</code></div></li>
